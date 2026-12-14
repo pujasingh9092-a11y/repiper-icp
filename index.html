@@ -115,6 +115,18 @@ input:focus,textarea:focus{outline:none;border-color:rgba(0,222,255,.7);backgrou
 .tile:has(input:checked) .box svg{stroke-dashoffset:0}
 .tile:has(input:focus-visible){outline:2px solid var(--sky);outline-offset:3px}
 
+/* chip groups */
+.grp{margin-bottom:18px}
+.grp-l{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 2px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer;user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:700;font-size:15px;color:var(--ink2);transition:all .2s var(--ease)}
+.chip span:hover{background:var(--glassH);color:#fff}
+.chip input:checked+span{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(91,107,255,.35)}
+.chip input:focus-visible+span{outline:2px solid var(--sky);outline-offset:3px}
+@media(max-width:520px){.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chip span{justify-content:center;width:100%;padding:0 10px}}
+
 /* decision rows */
 .rows{display:grid;gap:10px}
 .row{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:14px 14px 14px 18px;display:flex;align-items:center;gap:14px;transition:border-color .2s,background .2s}
@@ -235,14 +247,14 @@ input:focus,textarea:focus{outline:none;border-color:rgba(0,222,255,.7);backgrou
 {
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycby0WLBC5Tmy08CQevU5HamlXA61spAXUSq27Jtv052qBREJyLJtzb6SnLfWrfeAm7BG/exec';
 const SHEET = 'Repiper ICP';
-const KEY = 'gomo-repiper-icp-v3';
+const KEY = 'gomo-repiper-icp-v4';
 
 // Nothing is pre-selected. Field names are kept stable so the Sheet columns stay the same.
 const STEPS = [
  {type:'intro'},
  {type:'email', eyebrow:'Before we start', title:'What is your work email?', lead:'So we know who to follow up with.'},
- {type:'tiles', id:'markets', cols:2, eyebrow:'Markets', title:'Which countries should we prospect in?', lead:'Tick every market that is in scope.',
-  options:['United States','France','United Kingdom','Australia','Sweden','Canada','India']},
+ {type:'tiles', id:'markets', cols:2, eyebrow:'Markets', title:'Which countries should we prospect in?', lead:'Tick every market that is in scope. These are the countries Repiper has a website for.',
+  options:['United States','France','United Kingdom','Australia','Sweden','India']},
  {type:'decide', id:'audiences', eyebrow:'Audiences', title:'Which audiences should we target?', lead:'Confirm or reject each audience.',
   choices:[['Confirm','ok'],['Reject','no']],
   options:[['Plumbing and drain companies new to pipe lining','Buy a starter package and learn the method'],
@@ -250,22 +262,23 @@ const STEPS = [
            ['Resellers and distributors','Sell Repiper products to installers'],
            ['Property owners, HOAs and consultants','Hire a Repiper installer for their building']]},
  {type:'tiles', id:'company_types', eyebrow:'Question 1 · Company types', title:'Which types of company should we target?', lead:'Tick every type that is a good fit.',
-  options:['Plumbing contractors with drain cleaning','Drain and sewer cleaning companies','Pipe lining / trenchless contractors','Multi-branch plumbing and HVAC service companies','Plumbing and trenchless distributors','Water damage and restoration companies','Facility maintenance companies','Municipal or public works departments','Property management companies']},
+  options:['Plumbing contractors with drain cleaning','Drain and sewer cleaning companies','Pipe lining / trenchless contractors','Multi-branch plumbing and HVAC service companies','Plumbing and trenchless distributors','Master or system resellers','R&D contractors']},
  {type:'decide', id:'roles', eyebrow:'Question 2 · Decision-makers', title:'Who decides, and who only influences?', lead:'Choose one for each job title.',
   choices:[['Decides','ok'],['Influences','mid'],['Not relevant','no']],
-  options:[['Owner'],['President / CEO'],['Founder'],['General Manager'],['VP or Director of Operations'],['Operations Manager'],['Service or Branch Manager'],['Lead Technician / Master Plumber'],['Estimator'],['Purchasing Manager'],['Field Trainer / Technical Lead']],
+  options:[['Owner'],['President / CEO'],['Founder'],['General Manager'],['VP or Director of Operations'],['Operations Manager'],['Service or Branch Manager'],['Lead Technician / Master Plumber'],['Estimator'],['Purchasing Manager']],
   ownLabel:'Other job titles that decide or influence', ownHint:'e.g. Regional Manager – decides'},
- {type:'decide', id:'size', eyebrow:'Question 3 · Company size', title:'Is this the right company size?', lead:'Confirm or reject each statement.',
-  choices:[['Confirm','ok'],['Reject','no']],
-  options:[['Companies with 10–99 employees'],['Companies with $1M–20M in annual revenue']],
-  ownLabel:'If you rejected one, what size fits?', ownHint:'e.g. 5–50 employees, or at least 3 service vans'},
+ {type:'groups', id:'size', eyebrow:'Question 3 · Company size', title:'What size of company buys from you?', lead:'Tick every range that fits your best customers. Skip a row if it doesn\'t matter.',
+  groups:[['size_employees','Employees',['1–9','10–49','50–99','100–249','250+']],
+          ['size_revenue','Annual revenue',['Under $1M','$1M–5M','$5M–20M','$20M–50M','Over $50M']],
+          ['size_vans','Service vans on the road',['1–2','3–10','11–25','More than 25']]],
+  ownLabel:'Anything else about size?', ownHint:'e.g. "Too small if they have no camera inspection kit" or "Ideal is 3+ crews"'},
  {type:'tiles', id:'keywords', cols:2, eyebrow:'Question 4 · Keywords', title:'Which words describe your ideal customer?', lead:'We search company websites and LinkedIn with these. Tick the ones that signal a good fit.',
-  options:['Pipe lining','CIPP','Trenchless','Drain cleaning','Sewer cleaning','Hydro jetting','Camera inspection','Cast iron pipe repair','Epoxy pipe lining','Lateral lining','Point repair','Vertical stack / riser lining','Pipe bursting','Commercial plumbing','Multi-family / high-rise plumbing']},
+  options:['Pipe lining','Relining','CIPP','Trenchless','Drain cleaning','Sewer cleaning','Hydro jetting','Camera inspection','Cast iron pipe repair','Epoxy pipe lining','Lateral lining','Branch pipe lining','Point repair','Vertical stack lining']},
  {type:'tiles', id:'exclusions', eyebrow:'Question 5 · Exclusions', title:'Who should we leave out?', lead:'Tick what we should remove from every target list.',
-  options:['Competing suppliers: NuFlow, Perma-Liner, MaxLiner / Vortex, HammerHead, BRAWO','Current Repiper installers and customers','Current Repiper resellers and partners (incl. Resitech)','ISAB Group companies','Roto-Rooter and other national franchises','Companies in specific regions'],
-  ownLabel:'Specific companies or regions to exclude', ownHint:'One per line, e.g. Acme Plumbing or Alaska'},
- {type:'tiles', id:'customers', eyebrow:'Question 6 · Existing customers', title:'Who do you already work with?', lead:'Tick your customers, then add your own list of customers, past leads or prospects.',
-  options:['Pipeshield (Pennsylvania)','The Pipe Boss (North Carolina)','Pipe Lining Technologies (Florida)','Allen\'s Plumbing (Maui, Hawaii)','The Drainmen (Australia)'],
+  options:['Competing suppliers: NuFlow, Perma-Liner, MaxLiner / Vortex, HammerHead, BRAWO','Current Repiper installers and customers','Current Repiper resellers and partners (incl. Resitech)','ISAB Group companies','Contractors already certified on a competing lining system','Companies already in HubSpot as open deals','Companies Repiper has contacted in the last 6 months','One-person businesses'],
+  ownLabel:'Specific companies or regions to exclude', ownHint:'One per line, e.g. "Acme Plumbing" or "Alaska"'},
+ {type:'tiles', id:'customers', eyebrow:'Question 6 · Existing customers', title:'Who do you already work with?', lead:'These installers appear in Repiper\'s testimonials, case studies and press. Tick the ones that are customers, then add the rest of your list.',
+  options:['Pipeshield (Pennsylvania)','The Pipe Boss (North Carolina)','Pipe Lining Technologies (Florida)','Allen\'s Plumbing (Maui, Hawaii)','Pipe Lining Company','The Drainmen (Melbourne, Australia)'],
   ownLabel:'Your customer, lead or prospect list', ownHint:'One company per line: name, website, country, contact role. A link to a sheet works too.', ownOpen:true}
 ];
 
@@ -304,6 +317,8 @@ f.innerHTML = STEPS.map((s,i) => {
     '<ul class="how"><li><span class="ic">'+I.check+'</span><div><b>Confirm or reject</b><span>Tick the options that fit Repiper.</span></div></li><li><span class="ic">'+I.plus+'</span><div><b>Add your own</b><span>Fill in anything we missed.</span></div></li><li><span class="ic">'+I.chat+'</span><div><b>Not sure?</b><span>Flag it and we\'ll talk it through on a call.</span></div></li></ul>' +
     '<div class="meta"><span>6 questions</span><span>About 5 minutes</span><span>Progress is saved on this device</span></div></div>';
   else if (s.type==='email') h += head(s,i) + '<div class="field"><label for="email">Work email</label><div class="inwrap">'+I.mail+'<input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="name@repiper.com" required></div><div class="err" id="emailErr"></div></div>';
+  else if (s.type==='groups') h += head(s,i) + s.groups.map(g => '<div class="grp"><div class="grp-l">'+esc(g[1])+'</div><div class="chips" role="group" aria-label="'+esc(g[1])+'">' +
+      g[2].map(o => '<label class="chip"><input type="checkbox" name="'+g[0]+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>').join('') + '</div></div>').join('') + extras(s);
   else if (s.type==='tiles') h += head(s,i) + '<div class="tiles'+(s.cols===2?' two':'')+'" role="group" aria-label="'+esc(s.title)+'">' +
       s.options.map(o => '<label class="tile"><input type="checkbox" name="'+s.id+'" value="'+esc(o)+'"><span class="t">'+esc(o)+'</span><span class="box">'+TICK+'</span></label>').join('') + '</div>' + extras(s);
   else if (s.type==='decide') h += head(s,i) + '<div class="rows">' + s.options.map((o,k) => {
@@ -318,7 +333,7 @@ const sets = [...f.querySelectorAll('.step')];
 let step = 0;
 
 function collect(){ const d = {}; for (const [k,v] of new FormData(f).entries()) d[k] = d[k] ? d[k]+'\n'+v : v; return d; }
-const NAMES = {markets:'Markets',audiences:'Audiences',company_types:'Company types',roles:'Job titles',size:'Company size',keywords:'Keywords',exclusions:'Exclusions',customers:'Confirmed customers'};
+const NAMES = {size_employees:'Size: employees',size_revenue:'Size: annual revenue',size_vans:'Size: service vans',markets:'Markets',audiences:'Audiences',company_types:'Company types',roles:'Job titles',size:'Company size',keywords:'Keywords',exclusions:'Exclusions',customers:'Confirmed customers'};
 function label(k){
   if (NAMES[k]) return NAMES[k];
   if (k.endsWith('_other')) return (NAMES[k.slice(0,-6)]||k.slice(0,-6))+' (own answer)';
@@ -329,8 +344,7 @@ function payload(){
   const d = collect(), out = {_sheet: SHEET, email: d.email||'', company: 'Repiper'};
   STEPS.find(s=>s.id==='audiences').options.forEach((o,k) => out['Audience: '+o[0]] = d['audiences_'+k] || '');
   STEPS.find(s=>s.id==='roles').options.forEach(o => out['Role: '+o[0]] = d['role_'+slug(o[0])] || '');
-  STEPS.find(s=>s.id==='size').options.forEach((o,k) => out['Size: '+o[0]] = d['size_'+k] || '');
-  Object.keys(d).forEach(k => { if (k!=='email' && !/^(audiences|size)_\d$/.test(k) && !/^role_/.test(k)) out[label(k)] = d[k]; });
+  Object.keys(d).forEach(k => { if (k!=='email' && !/^audiences_\d$/.test(k) && !/^role_/.test(k)) out[label(k)] = d[k]; });
   return out;
 }
 
