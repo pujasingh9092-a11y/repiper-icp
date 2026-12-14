@@ -31,8 +31,6 @@ header .logo svg{height:36px;width:auto;display:block}
 .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
 h2{font-size:clamp(1.4rem,3.4vw,1.9rem);margin-bottom:8px}
 .lead{color:var(--t2);margin:0 0 18px}
-.why{background:#06121c;border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:10px;padding:12px 14px;font-size:.9rem;color:var(--t2);margin:0 0 20px}
-.why b{color:var(--sky)}
 .conf{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:100px;padding:2px 9px;margin-left:6px;border:1px solid}
 .conf.high{color:var(--lime);border-color:var(--lime);background:#1E2410}.conf.med{color:var(--sky);border-color:var(--sky);background:#0E2230}.conf.low{color:#ffb86b;border-color:#ffb86b;background:#2a1a08}
 .step{display:none}.step.active{display:block;animation:in .3s ease}
@@ -118,61 +116,42 @@ footer{margin-top:22px;text-align:center;font-size:.78rem;color:var(--tm)}
       <p class="lead" style="margin-top:10px">Your answers are with the GO MO team. We'll turn them into the final target list and come back to <b id="doneEmail"></b> if anything needs a quick follow-up.</p>
     </div>
   </main>
-  <footer>Prepared by GO MO Group for Repiper · Suggested answers are based on repiper.com, public market data and our earlier work together. Nothing is final until you confirm it.</footer>
+  <footer>Prepared by GO MO Group for Repiper · The options are based on repiper.com, public market data and our earlier work together. Nothing is final until you confirm it.</footer>
 </div>
 
 <script>
 {
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycby0WLBC5Tmy08CQevU5HamlXA61spAXUSq27Jtv052qBREJyLJtzb6SnLfWrfeAm7BG/exec';
 const SHEET = 'Repiper ICP';
-const KEY = 'gomo-repiper-icp-v1';
+const KEY = 'gomo-repiper-icp-v2';
 
-const SRC = {
-  launch:'<a href="https://www.repiper.com/launch-packages/" target="_blank" rel="noopener">Launch packages page</a>',
-  installer:'<a href="https://www.repiper.com/installer/" target="_blank" rel="noopener">Installer page</a>',
-  reseller:'<a href="https://www.repiper.com/reseller/" target="_blank" rel="noopener">Reseller page</a>',
-  property:'<a href="https://www.repiper.com/property-stakeholders/" target="_blank" rel="noopener">Property stakeholders page</a>',
-  home:'<a href="https://www.repiper.com/" target="_blank" rel="noopener">repiper.com</a>',
-  resources:'<a href="https://www.repiper.com/resources/" target="_blank" rel="noopener">case studies</a>'
-};
 
-// Each step: type, id, title, question, why, conf, options. "s" = suggested (pre-selected).
+// Each step: type, id, title, lead, options. Nothing is pre-selected.
 const STEPS = [
  {type:'intro'},
- {type:'contact', id:'contact', eyebrow:'About you', title:'First, who are we talking to?', lead:'So we know who to follow up with.'},
- {type:'chips', id:'markets', eyebrow:'Markets', title:'Which countries should we prospect in?', lead:'Tick every market that is in scope now. Untick anything that is not.',
-  why:'Repiper has sites for the US, UK, Sweden, France, India and Australia ('+SRC.home+'). Repiper US is our main client, so we suggest starting with the US.', conf:'med',
+ {type:'contact', id:'contact', eyebrow:'About you', title:'What is your work email?', lead:'So we know who to follow up with.'},
+ {type:'chips', id:'markets', eyebrow:'Markets', title:'Which countries should we prospect in?', lead:'Tick every market that is in scope now.',
   options:[['United States',1],['France'],['United Kingdom'],['Australia'],['Sweden'],['Canada'],['India']]},
  {type:'audiences', id:'audiences', eyebrow:'Audiences', title:'Who should we go after first?', lead:'Your site speaks to four audiences. For each one, tell us when to target it.',
-  why:'Starter packages (Point Repair, Grindmate, Scout) are made for plumbers new to lining, and Fitting Liner and Short Inversion for installers who already line pipe ('+SRC.launch+'). Resellers and property owners create demand for installers ('+SRC.reseller+', '+SRC.property+').', conf:'med',
   options:[['Plumbing and drain companies new to pipe lining','Buy a starter package, learn the method','start'],
            ['Established pipe lining contractors','Add branch connections, vertical stacks, confined spaces','start'],
            ['Resellers and distributors','Sell Repiper products to installers','later'],
            ['Property owners, HOAs and consultants','Hire a Repiper installer for their building','later']]},
- {type:'chips', id:'company_types', eyebrow:'Question 1 · Company types', title:'Which types of company should we target?', lead:'We have ticked the types the evidence points to. Untick what is wrong, tick what is missing.',
-  why:'Repiper sells tools, liners and training to the contractors who do the work ('+SRC.installer+'). Our July 2026 US plan targeted plumbing contractors, including multi-branch operators.', conf:'high',
+ {type:'chips', id:'company_types', eyebrow:'Question 1 · Company types', title:'Which types of company should we target?', lead:'Tick every type that is a good fit. Leave the rest unticked.',
   options:[['Plumbing contractors with drain cleaning',1],['Drain and sewer cleaning companies',1],['Pipe lining / trenchless contractors',1],['Multi-branch plumbing and HVAC service companies',1],['Plumbing and trenchless distributors'],['Water damage and restoration companies'],['Facility maintenance companies'],['Municipal or public works departments'],['Property management companies']]},
- {type:'roles', id:'roles', eyebrow:'Question 2 · Decision-makers', title:'Who decides, and who only influences?', lead:'For each job title, choose Decides, Influences or Not relevant. Our suggestion is already selected.',
-  why:'These are the four buyer personas from our US plan: owners and executives, operations leaders, service and branch managers, and technical champions. Repiper has not confirmed them yet.', conf:'med',
+ {type:'roles', id:'roles', eyebrow:'Question 2 · Decision-makers', title:'Who decides, and who only influences?', lead:'For each job title, choose Decides, Influences or Not relevant.',
   options:[['Owner','d'],['President / CEO','d'],['Founder','d'],['General Manager','d'],['VP or Director of Operations','i'],['Operations Manager','i'],['Service or Branch Manager','i'],['Lead Technician / Master Plumber','i'],['Estimator','i'],['Purchasing Manager','i'],['Field Trainer / Technical Lead','i']]},
- {type:'size', id:'size', eyebrow:'Question 3 · Company size', title:'What size of company fits best?', lead:'Pick the employee and revenue ranges that fit. Then tell us where a package becomes too big or too small a purchase.',
-  why:'This is our weakest guess: neither your site nor our documents give a size or revenue range. We have pre-selected 10–99 employees because the packages suit companies running several service vans.', conf:'low',
-  emp:[['1–9'],['10–49',1],['50–99',1],['100–249'],['250+']],
-  rev:[['Under $1M'],['$1M–5M',1],['$5M–20M',1],['$20M–50M'],['$50M+']],
-  small:['Not sure','Fewer than 3 employees','Fewer than 5 employees','Fewer than 10 employees','Under $500k revenue','Under $1M revenue'],
-  big:['No upper limit','More than 100 employees','More than 250 employees','More than 500 employees','National chains and franchises']},
- {type:'chips', id:'keywords', eyebrow:'Question 4 · Keywords', title:'Which words describe your ideal customer?', lead:'We search company websites and LinkedIn with these words. Keep the ones that signal a good fit.',
-  why:'Based on your package descriptions ('+SRC.launch+') and US search data from Semrush. Nobody searches for "vertical stack lining"; contractors say "cast iron pipe lining" instead.', conf:'med',
+ {type:'confirm', id:'size', eyebrow:'Question 3 · Company size', title:'Is this the right company size?', lead:'Confirm or reject each statement. If you reject one, tell us what fits instead.',
+  options:['Companies with 10–99 employees','Companies with $1M–20M in annual revenue'],
+  otherLabel:'If you rejected one, what size fits?', otherHint:'e.g. "5–50 employees" or "at least 3 service vans"'},
+ {type:'chips', id:'keywords', eyebrow:'Question 4 · Keywords', title:'Which words describe your ideal customer?', lead:'We search company websites and LinkedIn with these words. Tick the ones that signal a good fit.',
   options:[['Pipe lining',1],['CIPP',1],['Trenchless',1],['Drain cleaning',1],['Sewer cleaning',1],['Hydro jetting',1],['Camera inspection',1],['Cast iron pipe repair',1],['Epoxy pipe lining',1],['Lateral lining',1],['Point repair'],['Vertical stack / riser lining'],['Pipe bursting'],['Commercial plumbing'],['Multi-family / high-rise plumbing']]},
- {type:'chips', id:'exclusions', eyebrow:'Question 5 · Exclusions', title:'Who should we leave out?', lead:'Ticked items will be removed from every target list.',
-  why:'Competing system suppliers sell the same thing to the same contractors. Pipeshield, The Pipe Boss and Pipe Lining Technologies already appear as Repiper installers on '+SRC.home+'.', conf:'med',
+ {type:'chips', id:'exclusions', eyebrow:'Question 5 · Exclusions', title:'Who should we leave out?', lead:'Tick what we should remove from every target list.',
   options:[['Competing suppliers: NuFlow, Perma-Liner, MaxLiner / Vortex, HammerHead, BRAWO',1],['Current Repiper installers and customers',1],['Current Repiper resellers and partners (incl. Resitech)',1],['ISAB Group companies',1],['Roto-Rooter and other national franchises'],['Companies in specific regions (tell us below)']],
   otherLabel:'Specific companies or regions to exclude', otherHint:'One per line, e.g. "Acme Plumbing" or "Alaska"'},
- {type:'chips', id:'customers', eyebrow:'Question 6 · Existing customers', title:'Who do you already work with?', lead:'Confirm the customers we found, then add your current customers, past leads or prospects.',
-  why:'Named as installers on '+SRC.home+'. Allen\'s Plumbing and The Drainmen appear only in the web addresses of your '+SRC.resources+', so please confirm them.', conf:'med',
+ {type:'chips', id:'customers', eyebrow:'Question 6 · Existing customers', title:'Who do you already work with?', lead:'Tick the companies that are your customers, then add your current customers, past leads or prospects.',
   options:[['Pipeshield (Pennsylvania)',1],['The Pipe Boss (North Carolina)',1],['Pipe Lining Technologies (Florida)',1],['Allen\'s Plumbing (Maui, Hawaii)'],['The Drainmen (Australia)']],
-  otherLabel:'Paste your customer, lead or prospect list', otherHint:'One company per line: name, website, country, contact role. A link to a sheet works too.', bigOther:true},
- {type:'review', id:'review', eyebrow:'Last step', title:'Check your answers and send', lead:'Use Back to change anything. Then send it to the GO MO team.'}
+  otherLabel:'Paste your customer, lead or prospect list', otherHint:'One company per line: name, website, country, contact role. A link to a sheet works too.', bigOther:true}
 ];
 
 const f = document.getElementById('f');
@@ -180,14 +159,12 @@ const back = document.getElementById('back'), next = document.getElementById('ne
 const prog = document.getElementById('prog'), stepLabel = document.getElementById('stepLabel');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40);
-const conf = c => c ? '<span class="conf '+c+'">'+({high:'High confidence',med:'Medium confidence',low:'Our guess'}[c])+'</span>' : '';
 
 function head(s){
-  return '<div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2><p class="lead">'+esc(s.lead)+'</p>' +
-    (s.why ? '<div class="why"><b>Why we suggest this</b>'+conf(s.conf)+'<br>'+s.why+'</div>' : '');
+  return '<div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2><p class="lead">'+esc(s.lead)+'</p>';
 }
 function chip(name, label, on, type){
-  return '<label class="chip'+(on?' sug':'')+'"><input type="'+(type||'checkbox')+'" name="'+name+'" value="'+esc(label)+'"'+(on?' checked':'')+'><span class="tick"></span>'+esc(label)+(on?' <span class="src">SUGGESTED</span>':'')+'</label>';
+  return '<label class="chip"><input type="'+(type||'checkbox')+'" name="'+name+'" value="'+esc(label)+'"><span class="tick"></span>'+esc(label)+'</label>';
 }
 function otherBox(s){
   const lab = s.otherLabel || 'Anything we missed?';
@@ -198,33 +175,27 @@ function otherBox(s){
 
 f.innerHTML = STEPS.map((s,i) => {
   let h = '<section class="step" data-i="'+i+'">';
-  if (s.type==='intro') h += '<div class="eyebrow">Ideal customer profile · about 6 minutes</div><h2>We\'ve done the homework. You just confirm it.</h2>' +
-    '<p class="lead" style="margin-top:12px">To find the right companies for Repiper, we need to agree on who your ideal customer is. Instead of sending you a blank questionnaire, we researched your website, the market, your competitors and our earlier work together, and filled in our best answers.</p>' +
-    '<ul class="intro-list"><li>Most answers are already selected. Keep them, untick them or add your own.</li><li>Every suggestion shows where it comes from and how sure we are.</li><li>Not sure about something? Tick "let\'s discuss" and we\'ll cover it on a call.</li><li>Your answers are saved on this device, so you can stop and come back.</li></ul>';
-  else if (s.type==='contact') h += head(s) + '<div class="grid2">' +
-    '<div><label class="f" for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required><div class="msg"></div></div>' +
-    '<div><label class="f" for="email">Work email</label><input type="email" id="email" name="email" autocomplete="email" required><div class="msg"></div></div>' +
-    '<div><label class="f" for="company">Company</label><input type="text" id="company" name="company" value="Repiper" autocomplete="organization" required><div class="msg"></div></div>' +
-    '<div><label class="f" for="role">Your role</label><input type="text" id="role" name="role" autocomplete="organization-title" placeholder="e.g. Marketing Director"></div></div>';
+  if (s.type==='intro') h += '<div class="eyebrow">Ideal customer profile · about 6 minutes</div><h2>We\'ve done the homework. You confirm or correct it.</h2>' +
+    '<p class="lead" style="margin-top:12px">To find the right companies for Repiper, we need to agree on who your ideal customer is. Instead of a blank questionnaire, we researched your website, the market, your competitors and our earlier work together, and turned it into options you can tick.</p>' +
+    '<ul class="intro-list"><li>Each question lists options from our research. Tick what is right, leave what is wrong.</li><li>Every question also has room for your own answer.</li><li>Not sure about something? Tick "let\'s discuss" and we\'ll cover it on a call.</li><li>Your answers are saved on this device, so you can stop and come back.</li></ul>';
+  else if (s.type==='contact') h += head(s) +
+    '<div style="max-width:420px"><label class="f" for="email">Work email</label><input type="email" id="email" name="email" autocomplete="email" required><div class="msg"></div></div>';
   else if (s.type==='chips') h += head(s) + '<div class="chips" role="group" aria-label="'+esc(s.title)+'">' + s.options.map(o => chip(s.id, o[0], o[1])).join('') + '</div>' + otherBox(s);
   else if (s.type==='audiences') h += head(s) + '<div class="rows">' + s.options.map((o,k) => {
       const n = s.id+'_'+k;
       return '<div class="row"><div class="nm">'+esc(o[0])+'<small>'+esc(o[1])+'</small></div><div class="seg" role="radiogroup" aria-label="'+esc(o[0])+'">' +
-        [['start','Start here','d'],['later','Later',''],['no','Not a target','n']].map(v => '<label><input type="radio" name="'+n+'" value="'+v[1]+'"'+(o[2]===v[0]?' checked':'')+'><span class="'+v[2]+'">'+v[1]+'</span></label>').join('') + '</div></div>';
+        [['start','Start here','d'],['later','Later',''],['no','Not a target','n']].map(v => '<label><input type="radio" name="'+n+'" value="'+v[1]+'"><span class="'+v[2]+'">'+v[1]+'</span></label>').join('') + '</div></div>';
     }).join('') + '</div>' + otherBox({id:s.id, otherLabel:'Another audience we should know about?'});
   else if (s.type==='roles') h += head(s) + '<div class="rows">' + s.options.map((o,k) => {
       const n = 'role_'+slug(o[0]);
       return '<div class="row"><div class="nm">'+esc(o[0])+'</div><div class="seg" role="radiogroup" aria-label="'+esc(o[0])+'">' +
-        [['d','Decides','d'],['i','Influences',''],['n','Not relevant','n']].map(v => '<label><input type="radio" name="'+n+'" value="'+v[1]+'"'+(o[1]===v[0]?' checked':'')+'><span class="'+v[2]+'">'+v[1]+'</span></label>').join('') + '</div></div>';
+        [['d','Decides','d'],['i','Influences',''],['n','Not relevant','n']].map(v => '<label><input type="radio" name="'+n+'" value="'+v[1]+'"><span class="'+v[2]+'">'+v[1]+'</span></label>').join('') + '</div></div>';
     }).join('') + '</div>' + otherBox({id:s.id, otherLabel:'Other titles that decide or influence', otherHint:'e.g. "Regional Manager – decides"'});
-  else if (s.type==='size') h += head(s) +
-    '<label class="f">Employees</label><div class="chips">' + s.emp.map(o => chip('size_employees', o[0], o[1])).join('') + '</div>' +
-    '<label class="f">Annual revenue (USD)</label><div class="chips">' + s.rev.map(o => chip('size_revenue', o[0], o[1])).join('') + '</div>' +
-    '<div class="grid2"><div><label class="f" for="size_too_small">Too small to buy a package below</label><select id="size_too_small" name="size_too_small">'+s.small.map(o=>'<option>'+esc(o)+'</option>').join('')+'</select></div>' +
-    '<div><label class="f" for="size_too_big">Too big (they won\'t buy from us) above</label><select id="size_too_big" name="size_too_big">'+s.big.map(o=>'<option>'+esc(o)+'</option>').join('')+'</select></div></div>' +
-    otherBox({id:s.id, otherLabel:'Anything else about size, like number of service vans?'});
-  else if (s.type==='review') h += head(s) + '<div class="rev" id="rev"></div>' +
-    '<label class="chip" style="margin-top:16px"><input type="checkbox" id="consent" name="consent" value="yes"><span class="tick"></span>I\'m happy for GO MO to use these answers to build Repiper\'s target list</label><div class="msg" id="consentMsg"></div>';
+  else if (s.type==='confirm') h += head(s) + '<div class="rows">' + s.options.map((o,k) => {
+      const n = s.id+'_'+k;
+      return '<div class="row"><div class="nm">'+esc(o)+'</div><div class="seg" role="radiogroup" aria-label="'+esc(o)+'">' +
+        [['Confirm','d'],['Reject','n']].map(v => '<label><input type="radio" name="'+n+'" value="'+v[0]+'"><span class="'+v[1]+'">'+v[0]+'</span></label>').join('') + '</div></div>';
+    }).join('') + '</div>' + otherBox(s);
   return h + '</section>';
 }).join('');
 
@@ -240,7 +211,7 @@ function collect(){
   return d;
 }
 function label(k){
-  const map = {markets:'Markets',company_types:'Company types',keywords:'Keywords',exclusions:'Exclusions',customers:'Confirmed customers',size_employees:'Employees',size_revenue:'Revenue',size_too_small:'Too small below',size_too_big:'Too big above'};
+  const map = {audiences:'Audiences',roles:'Job titles',size:'Company size',markets:'Markets',company_types:'Company types',keywords:'Keywords',exclusions:'Exclusions',customers:'Confirmed customers',size_employees:'Employees',size_revenue:'Revenue',size_too_small:'Too small below',size_too_big:'Too big above'};
   if (map[k]) return map[k];
   if (k.endsWith('_other')) return (map[k.slice(0,-6)]||k.slice(0,-6).replace(/_/g,' '))+' (own answer)';
   if (k.endsWith('_discuss')) return (map[k.slice(0,-8)]||k.slice(0,-8).replace(/_/g,' '))+' – discuss on call';
@@ -248,27 +219,12 @@ function label(k){
 }
 // Build a tidy payload with readable column names
 function payload(){
-  const d = collect(), out = {_sheet: SHEET, name:d.name||'', email:d.email||'', company:d.company||'', role:d.role||''};
-  const aud = STEPS.find(s=>s.id==='audiences');
-  aud.options.forEach((o,k) => out['Audience: '+o[0]] = d['audiences_'+k] || '');
+  const d = collect(), out = {_sheet: SHEET, email:d.email||'', company:'Repiper'};
+  STEPS.find(s=>s.id==='audiences').options.forEach((o,k) => out['Audience: '+o[0]] = d['audiences_'+k] || '');
   STEPS.find(s=>s.id==='roles').options.forEach(o => out['Role: '+o[0]] = d['role_'+slug(o[0])] || '');
-  Object.keys(d).forEach(k => { if (!/^(name|email|company|role|_sheet|consent)$/.test(k) && !/^audiences_\d$/.test(k) && !/^role_/.test(k)) out[label(k)] = d[k]; });
-  out['Consent'] = d.consent ? 'Yes' : 'No';
+  STEPS.find(s=>s.id==='size').options.forEach((o,k) => out['Size: '+o] = d['size_'+k] || '');
+  Object.keys(d).forEach(k => { if (!/^(email|_sheet)$/.test(k) && !/^(audiences|size)_\d$/.test(k) && !/^role_/.test(k)) out[label(k)] = d[k]; });
   return out;
-}
-function renderReview(){
-  const p0 = payload(), box = document.getElementById('rev'), p = {}, roles = {};
-  Object.keys(p0).forEach(k => {
-    if (k.startsWith('Role: ')) { const v = p0[k] || 'Not answered'; (roles[v] = roles[v] || []).push(k.slice(6)); }
-    else p[k] = p0[k];
-  });
-  Object.keys(roles).forEach(v => p['Job titles: ' + v] = roles[v].join(', '));
-  box.textContent = '';
-  Object.keys(p).forEach(k => {
-    if (k==='_sheet' || k==='Consent' || !p[k]) return;
-    const div = document.createElement('div'), b = document.createElement('b'), t = document.createElement('p');
-    b.textContent = k; t.textContent = p[k]; div.append(b, t); box.append(div);
-  });
 }
 function show(i){
   step = i;
@@ -276,8 +232,7 @@ function show(i){
   bars.forEach((b,n) => b.classList.toggle('on', n<=i));
   stepLabel.textContent = i===0 ? 'Welcome' : 'Step '+i+' of '+(sets.length-1);
   back.hidden = i===0;
-  next.textContent = i===0 ? "Let's start" : i===sets.length-1 ? 'Send to GO MO' : 'Next';
-  if (STEPS[i].type==='review') renderReview();
+  next.textContent = i===0 ? "Let's start" : i===sets.length-1 ? 'Submit' : 'Next';
   document.getElementById('card').scrollIntoView({block:'start'});
 }
 function setErr(el, t){ el.classList.toggle('bad', !!t); const m = el.parentElement.querySelector('.msg'); if (m) m.textContent = t||''; }
@@ -289,11 +244,6 @@ function validate(i){
     else if (el.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) e = 'Please enter a valid email address.';
     setErr(el, e); if (e && ok) { ok = false; el.focus(); }
   });
-  if (STEPS[i].type==='review') {
-    const c = document.getElementById('consent');
-    document.getElementById('consentMsg').textContent = c.checked ? '' : 'Please tick the box so we can use your answers.';
-    if (!c.checked) ok = false;
-  }
   return ok;
 }
 
@@ -318,7 +268,7 @@ next.addEventListener('click', () => {
       document.getElementById('doneEmail').textContent = p.email;
       document.getElementById('done').hidden = false;
     })
-    .catch(() => { document.getElementById('serverMsg').textContent = 'We could not send your answers. Please check your connection and try again; nothing has been lost.'; next.disabled = false; next.textContent = 'Send to GO MO'; });
+    .catch(() => { document.getElementById('serverMsg').textContent = 'We could not send your answers. Please check your connection and try again; nothing has been lost.'; next.disabled = false; next.textContent = 'Submit'; });
 });
 document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type!=='checkbox' && e.target.type!=='radio') { e.preventDefault(); next.click(); } });
 
