@@ -132,7 +132,7 @@ const STEPS = [
  {type:'contact', id:'contact', eyebrow:'About you', title:'What is your work email?', lead:'So we know who to follow up with.'},
  {type:'chips', id:'markets', eyebrow:'Markets', title:'Which countries should we prospect in?', lead:'Tick every market that is in scope now.',
   options:[['United States',1],['France'],['United Kingdom'],['Australia'],['Sweden'],['Canada'],['India']]},
- {type:'audiences', id:'audiences', eyebrow:'Audiences', title:'Who should we go after first?', lead:'Your site speaks to four audiences. For each one, tell us when to target it.',
+ {type:'audiences', id:'audiences', eyebrow:'Audiences', title:'Which audiences should we target?', lead:'Confirm or reject each audience.',
   options:[['Plumbing and drain companies new to pipe lining','Buy a starter package, learn the method','start'],
            ['Established pipe lining contractors','Add branch connections, vertical stacks, confined spaces','start'],
            ['Resellers and distributors','Sell Repiper products to installers','later'],
@@ -184,7 +184,7 @@ f.innerHTML = STEPS.map((s,i) => {
   else if (s.type==='audiences') h += head(s) + '<div class="rows">' + s.options.map((o,k) => {
       const n = s.id+'_'+k;
       return '<div class="row"><div class="nm">'+esc(o[0])+'<small>'+esc(o[1])+'</small></div><div class="seg" role="radiogroup" aria-label="'+esc(o[0])+'">' +
-        [['start','Start here','d'],['later','Later',''],['no','Not a target','n']].map(v => '<label><input type="radio" name="'+n+'" value="'+v[1]+'"><span class="'+v[2]+'">'+v[1]+'</span></label>').join('') + '</div></div>';
+        [['Confirm','d'],['Reject','n']].map(v => '<label><input type="radio" name="'+n+'" value="'+v[0]+'"><span class="'+v[1]+'">'+v[0]+'</span></label>').join('') + '</div></div>';
     }).join('') + '</div>' + otherBox({id:s.id, otherLabel:'Another audience we should know about?'});
   else if (s.type==='roles') h += head(s) + '<div class="rows">' + s.options.map((o,k) => {
       const n = 'role_'+slug(o[0]);
